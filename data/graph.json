@@ -1,0 +1,1434 @@
+{
+  "nodes": [
+    {
+      "id": "run.py::__module__",
+      "kind": "module",
+      "name": "run",
+      "file": "run.py",
+      "line_start": 1,
+      "line_end": 24,
+      "docstring": "run.py \u2013 Entry point for the Code Understanding System.\nRun with:  python run.py"
+    },
+    {
+      "id": "backend\\api.py::__module__",
+      "kind": "module",
+      "name": "backend.api",
+      "file": "backend\\api.py",
+      "line_start": 1,
+      "line_end": 272,
+      "docstring": "api.py \u2013 FastAPI application exposing all backend capabilities over HTTP.\n\nEndpoints\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nPOST /api/index             Index a directory (streaming SSE progress)\nGET  /api/index/stream      SSE stream for live indexing progress\nPOST /api/query             Natural-language query\nGET  /api/graph  "
+    },
+    {
+      "id": "backend\\api.py::IndexRequest:L74",
+      "kind": "class",
+      "name": "IndexRequest",
+      "file": "backend\\api.py",
+      "line_start": 74,
+      "line_end": 75,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\api.py::QueryRequest:L77",
+      "kind": "class",
+      "name": "QueryRequest",
+      "file": "backend\\api.py",
+      "line_start": 77,
+      "line_end": 79,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\api.py::_broadcast:L62",
+      "kind": "function",
+      "name": "_broadcast",
+      "file": "backend\\api.py",
+      "line_start": 62,
+      "line_end": 69,
+      "docstring": "Push a progress event to all connected SSE clients."
+    },
+    {
+      "id": "backend\\api.py::index_codebase:L87",
+      "kind": "function",
+      "name": "index_codebase",
+      "file": "backend\\api.py",
+      "line_start": 87,
+      "line_end": 147,
+      "docstring": "Parse a directory, build the KG, and populate ChromaDB."
+    },
+    {
+      "id": "backend\\api.py::index_stream:L153",
+      "kind": "function",
+      "name": "index_stream",
+      "file": "backend\\api.py",
+      "line_start": 153,
+      "line_end": 175,
+      "docstring": "Server-Sent Events stream for live indexing progress."
+    },
+    {
+      "id": "backend\\api.py::query_codebase:L183",
+      "kind": "function",
+      "name": "query_codebase",
+      "file": "backend\\api.py",
+      "line_start": 183,
+      "line_end": 211,
+      "docstring": "Run a natural-language query over the indexed codebase."
+    },
+    {
+      "id": "backend\\api.py::get_full_graph:L219",
+      "kind": "function",
+      "name": "get_full_graph",
+      "file": "backend\\api.py",
+      "line_start": 219,
+      "line_end": 225,
+      "docstring": "Return the complete knowledge graph as JSON."
+    },
+    {
+      "id": "backend\\api.py::get_subgraph:L229",
+      "kind": "function",
+      "name": "get_subgraph",
+      "file": "backend\\api.py",
+      "line_start": 229,
+      "line_end": 234,
+      "docstring": "Return 1-hop neighbourhood of a specific node."
+    },
+    {
+      "id": "backend\\api.py::get_status:L242",
+      "kind": "function",
+      "name": "get_status",
+      "file": "backend\\api.py",
+      "line_start": 242,
+      "line_end": 251,
+      "docstring": "Health check and index statistics."
+    },
+    {
+      "id": "backend\\api.py::event_generator:L158",
+      "kind": "function",
+      "name": "event_generator",
+      "file": "backend\\api.py",
+      "line_start": 158,
+      "line_end": 169,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\api.py::serve_index:L263",
+      "kind": "function",
+      "name": "serve_index",
+      "file": "backend\\api.py",
+      "line_start": 263,
+      "line_end": 264,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\api.py::serve_spa:L267",
+      "kind": "function",
+      "name": "serve_spa",
+      "file": "backend\\api.py",
+      "line_start": 267,
+      "line_end": 272,
+      "docstring": "Fall-through for SPA routes."
+    },
+    {
+      "id": "backend\\ast_parser.py::__module__",
+      "kind": "module",
+      "name": "backend.ast_parser",
+      "file": "backend\\ast_parser.py",
+      "line_start": 1,
+      "line_end": 198,
+      "docstring": "ast_parser.py \u2013 Walks a Python codebase and extracts structured code entities\nusing the built-in `ast` module.\n\nExtracted entities\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nEach entity is a dict with at minimum:\n    id          : globally unique string  \"<file>::<qualname>\"\n    kind        : \"function\" | \"class\" | \"module"
+    },
+    {
+      "id": "backend\\ast_parser.py::CodeParser:L73",
+      "kind": "class",
+      "name": "CodeParser",
+      "file": "backend\\ast_parser.py",
+      "line_start": 73,
+      "line_end": 191,
+      "docstring": "Parse an entire directory tree of Python files."
+    },
+    {
+      "id": "backend\\ast_parser.py::_get_docstring:L33",
+      "kind": "function",
+      "name": "_get_docstring",
+      "file": "backend\\ast_parser.py",
+      "line_start": 33,
+      "line_end": 34,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\ast_parser.py::_get_source_lines:L37",
+      "kind": "function",
+      "name": "_get_source_lines",
+      "file": "backend\\ast_parser.py",
+      "line_start": 37,
+      "line_end": 42,
+      "docstring": "Return the raw source text for an AST node."
+    },
+    {
+      "id": "backend\\ast_parser.py::_collect_calls:L45",
+      "kind": "function",
+      "name": "_collect_calls",
+      "file": "backend\\ast_parser.py",
+      "line_start": 45,
+      "line_end": 55,
+      "docstring": "Return all function/method names that are *called* within node."
+    },
+    {
+      "id": "backend\\ast_parser.py::_collect_imports:L58",
+      "kind": "function",
+      "name": "_collect_imports",
+      "file": "backend\\ast_parser.py",
+      "line_start": 58,
+      "line_end": 68,
+      "docstring": "Top-level imports from a module node."
+    },
+    {
+      "id": "backend\\ast_parser.py::parse_directory:L196",
+      "kind": "function",
+      "name": "parse_directory",
+      "file": "backend\\ast_parser.py",
+      "line_start": 196,
+      "line_end": 198,
+      "docstring": "Public entry-point: parse all Python files under `path`."
+    },
+    {
+      "id": "backend\\ast_parser.py::__init__:L76",
+      "kind": "function",
+      "name": "__init__",
+      "file": "backend\\ast_parser.py",
+      "line_start": 76,
+      "line_end": 77,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\ast_parser.py::parse:L81",
+      "kind": "function",
+      "name": "parse",
+      "file": "backend\\ast_parser.py",
+      "line_start": 81,
+      "line_end": 97,
+      "docstring": "Walk the directory and return a flat list of code entities."
+    },
+    {
+      "id": "backend\\ast_parser.py::_iter_python_files:L101",
+      "kind": "function",
+      "name": "_iter_python_files",
+      "file": "backend\\ast_parser.py",
+      "line_start": 101,
+      "line_end": 107,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\ast_parser.py::_rel:L109",
+      "kind": "function",
+      "name": "_rel",
+      "file": "backend\\ast_parser.py",
+      "line_start": 109,
+      "line_end": 113,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\ast_parser.py::_parse_file:L115",
+      "kind": "function",
+      "name": "_parse_file",
+      "file": "backend\\ast_parser.py",
+      "line_start": 115,
+      "line_end": 191,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\config.py::__module__",
+      "kind": "module",
+      "name": "backend.config",
+      "file": "backend\\config.py",
+      "line_start": 1,
+      "line_end": 44,
+      "docstring": "config.py \u2013 Central runtime configuration loaded from environment variables."
+    },
+    {
+      "id": "backend\\config.py::Config:L13",
+      "kind": "class",
+      "name": "Config",
+      "file": "backend\\config.py",
+      "line_start": 13,
+      "line_end": 41,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\embedder.py::__module__",
+      "kind": "module",
+      "name": "backend.embedder",
+      "file": "backend\\embedder.py",
+      "line_start": 1,
+      "line_end": 59,
+      "docstring": "embedder.py \u2013 Thin wrapper around sentence-transformers.\n\nLoads the model once at import time and exposes helpers for single and\nbatch embedding."
+    },
+    {
+      "id": "backend\\embedder.py::_load_model:L19",
+      "kind": "function",
+      "name": "_load_model",
+      "file": "backend\\embedder.py",
+      "line_start": 19,
+      "line_end": 21,
+      "docstring": "Load and cache the embedding model (first call may take a few seconds)."
+    },
+    {
+      "id": "backend\\embedder.py::embed_text:L24",
+      "kind": "function",
+      "name": "embed_text",
+      "file": "backend\\embedder.py",
+      "line_start": 24,
+      "line_end": 28,
+      "docstring": "Embed a single string and return a list of floats."
+    },
+    {
+      "id": "backend\\embedder.py::embed_batch:L31",
+      "kind": "function",
+      "name": "embed_batch",
+      "file": "backend\\embedder.py",
+      "line_start": 31,
+      "line_end": 37,
+      "docstring": "Embed a batch of strings, returning a list of vectors."
+    },
+    {
+      "id": "backend\\embedder.py::entity_to_text:L40",
+      "kind": "function",
+      "name": "entity_to_text",
+      "file": "backend\\embedder.py",
+      "line_start": 40,
+      "line_end": 59,
+      "docstring": "Convert a code entity dict to a searchable text string.\nCombines name, kind, file, docstring, and a snippet of source."
+    },
+    {
+      "id": "backend\\kg_builder.py::__module__",
+      "kind": "module",
+      "name": "backend.kg_builder",
+      "file": "backend\\kg_builder.py",
+      "line_start": 1,
+      "line_end": 185,
+      "docstring": "kg_builder.py \u2013 Builds a directed knowledge graph from parsed code entities.\n\nGraph schema\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nNodes\n  id    : entity id (e.g. \"backend/ast_parser.py::CodeParser\")\n  kind  : module | class | function\n  name  : short name\n  file  : relative source path\n\nEdges\n  calls     : function \u2192 functio"
+    },
+    {
+      "id": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "kind": "class",
+      "name": "KnowledgeGraphBuilder",
+      "file": "backend\\kg_builder.py",
+      "line_start": 32,
+      "line_end": 181,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\kg_builder.py::__init__:L33",
+      "kind": "function",
+      "name": "__init__",
+      "file": "backend\\kg_builder.py",
+      "line_start": 33,
+      "line_end": 35,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\kg_builder.py::build:L39",
+      "kind": "function",
+      "name": "build",
+      "file": "backend\\kg_builder.py",
+      "line_start": 39,
+      "line_end": 63,
+      "docstring": "Given a flat list of code entities (from ast_parser), build and\nreturn a directed knowledge graph."
+    },
+    {
+      "id": "backend\\kg_builder.py::save:L65",
+      "kind": "function",
+      "name": "save",
+      "file": "backend\\kg_builder.py",
+      "line_start": 65,
+      "line_end": 81,
+      "docstring": "Serialise the graph to JSON for the frontend."
+    },
+    {
+      "id": "backend\\kg_builder.py::neighbours:L83",
+      "kind": "function",
+      "name": "neighbours",
+      "file": "backend\\kg_builder.py",
+      "line_start": 83,
+      "line_end": 105,
+      "docstring": "Return nodes and edges within `depth` hops of `node_id`."
+    },
+    {
+      "id": "backend\\kg_builder.py::node_relations:L107",
+      "kind": "function",
+      "name": "node_relations",
+      "file": "backend\\kg_builder.py",
+      "line_start": 107,
+      "line_end": 128,
+      "docstring": "Return human-readable relation strings for a node (for LLM context)."
+    },
+    {
+      "id": "backend\\kg_builder.py::_add_edges:L132",
+      "kind": "function",
+      "name": "_add_edges",
+      "file": "backend\\kg_builder.py",
+      "line_start": 132,
+      "line_end": 169,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\kg_builder.py::_edge:L171",
+      "kind": "function",
+      "name": "_edge",
+      "file": "backend\\kg_builder.py",
+      "line_start": 171,
+      "line_end": 173,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\kg_builder.py::_find_by_name:L175",
+      "kind": "function",
+      "name": "_find_by_name",
+      "file": "backend\\kg_builder.py",
+      "line_start": 175,
+      "line_end": 181,
+      "docstring": "Find a node id by short name (and optionally kind)."
+    },
+    {
+      "id": "backend\\llm_engine.py::__module__",
+      "kind": "module",
+      "name": "backend.llm_engine",
+      "file": "backend\\llm_engine.py",
+      "line_start": 1,
+      "line_end": 181,
+      "docstring": "llm_engine.py \u2013 Pluggable LLM wrapper.\n\nSupported providers (set LLM_PROVIDER in .env):\n  - \"ollama\"  : local Ollama server  (default)\n  - \"openai\"  : OpenAI API\n  - \"groq\"    : Groq API (OpenAI-compatible)\n\nPublic API\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  generate(prompt: str) \u2192 str\n  is_available() \u2192 bool"
+    },
+    {
+      "id": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "kind": "class",
+      "name": "_OllamaProvider",
+      "file": "backend\\llm_engine.py",
+      "line_start": 30,
+      "line_end": 60,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::_OpenAIProvider:L63",
+      "kind": "class",
+      "name": "_OpenAIProvider",
+      "file": "backend\\llm_engine.py",
+      "line_start": 63,
+      "line_end": 87,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::_GroqProvider:L90",
+      "kind": "class",
+      "name": "_GroqProvider",
+      "file": "backend\\llm_engine.py",
+      "line_start": 90,
+      "line_end": 117,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::_make_provider:L124",
+      "kind": "function",
+      "name": "_make_provider",
+      "file": "backend\\llm_engine.py",
+      "line_start": 124,
+      "line_end": 130,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::generate:L136",
+      "kind": "function",
+      "name": "generate",
+      "file": "backend\\llm_engine.py",
+      "line_start": 136,
+      "line_end": 138,
+      "docstring": "Generate an answer from the configured LLM."
+    },
+    {
+      "id": "backend\\llm_engine.py::generate_with_status:L141",
+      "kind": "function",
+      "name": "generate_with_status",
+      "file": "backend\\llm_engine.py",
+      "line_start": 141,
+      "line_end": 149,
+      "docstring": "Generate an answer and also return whether it succeeded.\nReturns (response_text, ok: bool).\n'ok' is False if the LLM is unreachable or returned an error string."
+    },
+    {
+      "id": "backend\\llm_engine.py::is_error_response:L152",
+      "kind": "function",
+      "name": "is_error_response",
+      "file": "backend\\llm_engine.py",
+      "line_start": 152,
+      "line_end": 167,
+      "docstring": "Return True if `text` looks like an LLM error / offline message."
+    },
+    {
+      "id": "backend\\llm_engine.py::is_available:L170",
+      "kind": "function",
+      "name": "is_available",
+      "file": "backend\\llm_engine.py",
+      "line_start": 170,
+      "line_end": 172,
+      "docstring": "Check whether the configured LLM provider is reachable."
+    },
+    {
+      "id": "backend\\llm_engine.py::provider_info:L175",
+      "kind": "function",
+      "name": "provider_info",
+      "file": "backend\\llm_engine.py",
+      "line_start": 175,
+      "line_end": 181,
+      "docstring": "Return which provider + model is in use."
+    },
+    {
+      "id": "backend\\llm_engine.py::__init__:L31",
+      "kind": "function",
+      "name": "__init__",
+      "file": "backend\\llm_engine.py",
+      "line_start": 31,
+      "line_end": 33,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::generate:L35",
+      "kind": "function",
+      "name": "generate",
+      "file": "backend\\llm_engine.py",
+      "line_start": 35,
+      "line_end": 53,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::is_available:L55",
+      "kind": "function",
+      "name": "is_available",
+      "file": "backend\\llm_engine.py",
+      "line_start": 55,
+      "line_end": 60,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::__init__:L64",
+      "kind": "function",
+      "name": "__init__",
+      "file": "backend\\llm_engine.py",
+      "line_start": 64,
+      "line_end": 70,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::generate:L72",
+      "kind": "function",
+      "name": "generate",
+      "file": "backend\\llm_engine.py",
+      "line_start": 72,
+      "line_end": 84,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::is_available:L86",
+      "kind": "function",
+      "name": "is_available",
+      "file": "backend\\llm_engine.py",
+      "line_start": 86,
+      "line_end": 87,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::__init__:L91",
+      "kind": "function",
+      "name": "__init__",
+      "file": "backend\\llm_engine.py",
+      "line_start": 91,
+      "line_end": 100,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::generate:L102",
+      "kind": "function",
+      "name": "generate",
+      "file": "backend\\llm_engine.py",
+      "line_start": 102,
+      "line_end": 114,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\llm_engine.py::is_available:L116",
+      "kind": "function",
+      "name": "is_available",
+      "file": "backend\\llm_engine.py",
+      "line_start": 116,
+      "line_end": 117,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\query_handler.py::__module__",
+      "kind": "module",
+      "name": "backend.query_handler",
+      "file": "backend\\query_handler.py",
+      "line_start": 1,
+      "line_end": 291,
+      "docstring": "query_handler.py \u2013 Orchestrates the full RAG + Knowledge Graph + LLM pipeline.\n\nFlow\n\u2500\u2500\u2500\u2500\n1.  Receive user query string.\n2.  Retrieve top-k similar code entities from ChromaDB (RAG).\n3.  For each retrieved entity, fetch its 1-hop Knowledge Graph neighbours.\n4.  Build a structured prompt with: query "
+    },
+    {
+      "id": "backend\\query_handler.py::Evidence:L30",
+      "kind": "class",
+      "name": "Evidence",
+      "file": "backend\\query_handler.py",
+      "line_start": 30,
+      "line_end": 40,
+      "docstring": "A single evidence reference attached to a query result."
+    },
+    {
+      "id": "backend\\query_handler.py::QueryResult:L44",
+      "kind": "class",
+      "name": "QueryResult",
+      "file": "backend\\query_handler.py",
+      "line_start": 44,
+      "line_end": 49,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\query_handler.py::_build_prompt:L77",
+      "kind": "function",
+      "name": "_build_prompt",
+      "file": "backend\\query_handler.py",
+      "line_start": 77,
+      "line_end": 118,
+      "docstring": "Build the final prompt string sent to the LLM."
+    },
+    {
+      "id": "backend\\query_handler.py::_template_answer:L129",
+      "kind": "function",
+      "name": "_template_answer",
+      "file": "backend\\query_handler.py",
+      "line_start": 129,
+      "line_end": 188,
+      "docstring": "Generate a well-structured markdown answer purely from RAG + KG data.\nUsed when the LLM provider is offline or unavailable."
+    },
+    {
+      "id": "backend\\query_handler.py::_kg_context_for_hit:L195",
+      "kind": "function",
+      "name": "_kg_context_for_hit",
+      "file": "backend\\query_handler.py",
+      "line_start": 195,
+      "line_end": 205,
+      "docstring": "Fetch up to 8 KG relations for a single retrieved entity."
+    },
+    {
+      "id": "backend\\query_handler.py::answer_query:L212",
+      "kind": "function",
+      "name": "answer_query",
+      "file": "backend\\query_handler.py",
+      "line_start": 212,
+      "line_end": 291,
+      "docstring": "Full pipeline: RAG retrieval \u2192 KG enrichment \u2192 LLM (or template fallback).\nReturns a QueryResult dataclass."
+    },
+    {
+      "id": "backend\\rag_engine.py::__module__",
+      "kind": "module",
+      "name": "backend.rag_engine",
+      "file": "backend\\rag_engine.py",
+      "line_start": 1,
+      "line_end": 136,
+      "docstring": "rag_engine.py \u2013 ChromaDB-backed vector store for code entity retrieval.\n\nResponsibilities\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n- Persist entity embeddings in a ChromaDB collection.\n- Accept a natural-language query string and return the top-k most similar\n  code entities together with their distance scores.\n- Support c"
+    },
+    {
+      "id": "backend\\rag_engine.py::RAGEngine:L24",
+      "kind": "class",
+      "name": "RAGEngine",
+      "file": "backend\\rag_engine.py",
+      "line_start": 24,
+      "line_end": 132,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\rag_engine.py::__init__:L25",
+      "kind": "function",
+      "name": "__init__",
+      "file": "backend\\rag_engine.py",
+      "line_start": 25,
+      "line_end": 33,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\rag_engine.py::count:L38",
+      "kind": "function",
+      "name": "count",
+      "file": "backend\\rag_engine.py",
+      "line_start": 38,
+      "line_end": 39,
+      "docstring": ""
+    },
+    {
+      "id": "backend\\rag_engine.py::index_entities:L41",
+      "kind": "function",
+      "name": "index_entities",
+      "file": "backend\\rag_engine.py",
+      "line_start": 41,
+      "line_end": 78,
+      "docstring": "Embed all entities and upsert into ChromaDB.\nCalled after parsing; safe to call multiple times (upserts by id)."
+    },
+    {
+      "id": "backend\\rag_engine.py::retrieve:L80",
+      "kind": "function",
+      "name": "retrieve",
+      "file": "backend\\rag_engine.py",
+      "line_start": 80,
+      "line_end": 124,
+      "docstring": "Embed the query and return the top-k most similar entities.\n\nReturns a list of dicts, each containing:\n    id, score, kind, name, file, line_start, line_end,\n    docstring, source, calls, args, bases"
+    },
+    {
+      "id": "backend\\rag_engine.py::clear:L126",
+      "kind": "function",
+      "name": "clear",
+      "file": "backend\\rag_engine.py",
+      "line_start": 126,
+      "line_end": 132,
+      "docstring": "Delete and recreate the collection (full re-index)."
+    },
+    {
+      "id": "backend\\__init__.py::__module__",
+      "kind": "module",
+      "name": "backend.__init__",
+      "file": "backend\\__init__.py",
+      "line_start": 1,
+      "line_end": 1,
+      "docstring": ""
+    }
+  ],
+  "edges": [
+    {
+      "source": "run.py::__module__",
+      "target": "backend\\config.py::__module__",
+      "relation": "imports"
+    },
+    {
+      "source": "backend\\api.py::IndexRequest:L74",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::QueryRequest:L77",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::_broadcast:L62",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::index_codebase:L87",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::index_codebase:L87",
+      "target": "backend\\api.py::_broadcast:L62",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\api.py::index_stream:L153",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::index_stream:L153",
+      "target": "backend\\api.py::event_generator:L158",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\api.py::query_codebase:L183",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::get_full_graph:L219",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::get_subgraph:L229",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::get_subgraph:L229",
+      "target": "backend\\kg_builder.py::neighbours:L83",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\api.py::get_status:L242",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::get_status:L242",
+      "target": "backend\\llm_engine.py::provider_info:L175",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\api.py::get_status:L242",
+      "target": "backend\\llm_engine.py::is_available:L170",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\api.py::event_generator:L158",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::serve_index:L263",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\api.py::serve_spa:L267",
+      "target": "backend\\api.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::_iter_python_files:L101",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::parse:L81",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::_rel:L109",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::_get_docstring:L33",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::_collect_imports:L58",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::_parse_file:L115",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::_collect_calls:L45",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::CodeParser:L73",
+      "target": "backend\\ast_parser.py::_get_source_lines:L37",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::_get_docstring:L33",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::_get_source_lines:L37",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::_collect_calls:L45",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::_collect_imports:L58",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::parse_directory:L196",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::parse_directory:L196",
+      "target": "backend\\ast_parser.py::parse:L81",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::__init__:L76",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::__init__:L76",
+      "target": "backend\\ast_parser.py::CodeParser:L73",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\ast_parser.py::parse:L81",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::parse:L81",
+      "target": "backend\\ast_parser.py::CodeParser:L73",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\ast_parser.py::parse:L81",
+      "target": "backend\\ast_parser.py::_iter_python_files:L101",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::parse:L81",
+      "target": "backend\\ast_parser.py::_parse_file:L115",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::_iter_python_files:L101",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::_iter_python_files:L101",
+      "target": "backend\\ast_parser.py::CodeParser:L73",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\ast_parser.py::_rel:L109",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::_rel:L109",
+      "target": "backend\\ast_parser.py::CodeParser:L73",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\ast_parser.py::_parse_file:L115",
+      "target": "backend\\ast_parser.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\ast_parser.py::_parse_file:L115",
+      "target": "backend\\ast_parser.py::CodeParser:L73",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\ast_parser.py::_parse_file:L115",
+      "target": "backend\\ast_parser.py::parse:L81",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::_parse_file:L115",
+      "target": "backend\\ast_parser.py::_rel:L109",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::_parse_file:L115",
+      "target": "backend\\ast_parser.py::_get_docstring:L33",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::_parse_file:L115",
+      "target": "backend\\ast_parser.py::_collect_imports:L58",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::_parse_file:L115",
+      "target": "backend\\ast_parser.py::_collect_calls:L45",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\ast_parser.py::_parse_file:L115",
+      "target": "backend\\ast_parser.py::_get_source_lines:L37",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\config.py::Config:L13",
+      "target": "backend\\config.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\embedder.py::_load_model:L19",
+      "target": "backend\\embedder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\embedder.py::embed_text:L24",
+      "target": "backend\\embedder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\embedder.py::embed_text:L24",
+      "target": "backend\\embedder.py::_load_model:L19",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\embedder.py::embed_batch:L31",
+      "target": "backend\\embedder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\embedder.py::embed_batch:L31",
+      "target": "backend\\embedder.py::_load_model:L19",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\embedder.py::entity_to_text:L40",
+      "target": "backend\\embedder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "target": "backend\\rag_engine.py::clear:L126",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "target": "backend\\kg_builder.py::_add_edges:L132",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "target": "backend\\kg_builder.py::_edge:L171",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "target": "backend\\kg_builder.py::_find_by_name:L175",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\kg_builder.py::__init__:L33",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::__init__:L33",
+      "target": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\kg_builder.py::build:L39",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::build:L39",
+      "target": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\kg_builder.py::build:L39",
+      "target": "backend\\rag_engine.py::clear:L126",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\kg_builder.py::build:L39",
+      "target": "backend\\kg_builder.py::_add_edges:L132",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\kg_builder.py::save:L65",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::save:L65",
+      "target": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\kg_builder.py::neighbours:L83",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::neighbours:L83",
+      "target": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\kg_builder.py::node_relations:L107",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::node_relations:L107",
+      "target": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\kg_builder.py::_add_edges:L132",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::_add_edges:L132",
+      "target": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\kg_builder.py::_add_edges:L132",
+      "target": "backend\\kg_builder.py::_edge:L171",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\kg_builder.py::_add_edges:L132",
+      "target": "backend\\kg_builder.py::_find_by_name:L175",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\kg_builder.py::_edge:L171",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::_edge:L171",
+      "target": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\kg_builder.py::_find_by_name:L175",
+      "target": "backend\\kg_builder.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\kg_builder.py::_find_by_name:L175",
+      "target": "backend\\kg_builder.py::KnowledgeGraphBuilder:L32",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::_OpenAIProvider:L63",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::_GroqProvider:L90",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::_make_provider:L124",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate:L136",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate:L136",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate_with_status:L141",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate_with_status:L141",
+      "target": "backend\\llm_engine.py::generate:L136",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate_with_status:L141",
+      "target": "backend\\llm_engine.py::is_error_response:L152",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_error_response:L152",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_available:L170",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_available:L170",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::provider_info:L175",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::__init__:L31",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::__init__:L31",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate:L35",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate:L35",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_available:L55",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_available:L55",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::__init__:L64",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::__init__:L64",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate:L72",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate:L72",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_available:L86",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_available:L86",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::__init__:L91",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::__init__:L91",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate:L102",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::generate:L102",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_available:L116",
+      "target": "backend\\llm_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\llm_engine.py::is_available:L116",
+      "target": "backend\\llm_engine.py::_OllamaProvider:L30",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\query_handler.py::Evidence:L30",
+      "target": "backend\\query_handler.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\query_handler.py::QueryResult:L44",
+      "target": "backend\\query_handler.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\query_handler.py::_build_prompt:L77",
+      "target": "backend\\query_handler.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\query_handler.py::_template_answer:L129",
+      "target": "backend\\query_handler.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\query_handler.py::_kg_context_for_hit:L195",
+      "target": "backend\\query_handler.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\query_handler.py::_kg_context_for_hit:L195",
+      "target": "backend\\kg_builder.py::node_relations:L107",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\query_handler.py::answer_query:L212",
+      "target": "backend\\query_handler.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\query_handler.py::answer_query:L212",
+      "target": "backend\\rag_engine.py::retrieve:L80",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\query_handler.py::answer_query:L212",
+      "target": "backend\\query_handler.py::_build_prompt:L77",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\query_handler.py::answer_query:L212",
+      "target": "backend\\llm_engine.py::generate_with_status:L141",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\query_handler.py::answer_query:L212",
+      "target": "backend\\kg_builder.py::neighbours:L83",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\query_handler.py::answer_query:L212",
+      "target": "backend\\query_handler.py::_template_answer:L129",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\query_handler.py::answer_query:L212",
+      "target": "backend\\query_handler.py::_kg_context_for_hit:L195",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\query_handler.py::answer_query:L212",
+      "target": "backend\\kg_builder.py::node_relations:L107",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::RAGEngine:L24",
+      "target": "backend\\rag_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\rag_engine.py::RAGEngine:L24",
+      "target": "backend\\rag_engine.py::count:L38",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::RAGEngine:L24",
+      "target": "backend\\embedder.py::embed_batch:L31",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::RAGEngine:L24",
+      "target": "backend\\embedder.py::embed_text:L24",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::RAGEngine:L24",
+      "target": "backend\\embedder.py::entity_to_text:L40",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::__init__:L25",
+      "target": "backend\\rag_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\rag_engine.py::__init__:L25",
+      "target": "backend\\rag_engine.py::RAGEngine:L24",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\rag_engine.py::count:L38",
+      "target": "backend\\rag_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\rag_engine.py::count:L38",
+      "target": "backend\\rag_engine.py::RAGEngine:L24",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\rag_engine.py::index_entities:L41",
+      "target": "backend\\rag_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\rag_engine.py::index_entities:L41",
+      "target": "backend\\rag_engine.py::RAGEngine:L24",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\rag_engine.py::index_entities:L41",
+      "target": "backend\\embedder.py::embed_batch:L31",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::index_entities:L41",
+      "target": "backend\\embedder.py::entity_to_text:L40",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::retrieve:L80",
+      "target": "backend\\rag_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\rag_engine.py::retrieve:L80",
+      "target": "backend\\rag_engine.py::RAGEngine:L24",
+      "relation": "method_of"
+    },
+    {
+      "source": "backend\\rag_engine.py::retrieve:L80",
+      "target": "backend\\embedder.py::embed_text:L24",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::retrieve:L80",
+      "target": "backend\\rag_engine.py::count:L38",
+      "relation": "calls"
+    },
+    {
+      "source": "backend\\rag_engine.py::clear:L126",
+      "target": "backend\\rag_engine.py::__module__",
+      "relation": "defined_in"
+    },
+    {
+      "source": "backend\\rag_engine.py::clear:L126",
+      "target": "backend\\rag_engine.py::RAGEngine:L24",
+      "relation": "method_of"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMind — AI Code Understanding System</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Background animations -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i data-feather="hexagon" class="logo-icon"></i>
+                <span class="logo-text">CodeMind</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" id="nav-chat">
+                    <i data-feather="message-square"></i> Chat
+                </button>
+                <button class="nav-btn" id="nav-graph">
+                    <i data-feather="share-2"></i> Graph
+                </button>
+                <button class="nav-btn" id="nav-index">
+                    <i data-feather="folder"></i> Index
+                </button>
+            </nav>
+
+            <div class="sidebar-status">
+                <div class="status-pill" id="llm-status">
+                    <div class="status-dot"></div>
+                    <span id="llm-status-text">Checking...</span>
+                </div>
+                <div class="status-detail" id="stats-detail">
+                    0 entities · 0 nodes
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Chat View -->
+            <section id="view-chat" class="view active">
+                <header class="chat-header">
+                    <h1 class="chat-title">Ask about your codebase</h1>
+                    <p class="chat-subtitle">Natural language queries · Knowledge Graph context · LLM-powered answers</p>
+                </header>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="welcome-card">
+                        <div class="welcome-icon">🧠</div>
+                        <h2>CodeMind is ready.</h2>
+                        <p>I've ingested your codebase and built a structural knowledge graph. What would you like to know?</p>
+                        
+                        <div class="examples-label">Try asking:</div>
+                        <div class="example-queries" id="example-queries">
+                            <!-- Populated dynamically -->
+                            <button class="example-chip">Waiting for index...</button>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="chat-input-form" id="chat-form">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="query-input" 
+                            class="query-textarea" 
+                            rows="1" 
+                            placeholder="Ask a question about your codebase..."
+                            maxlength="1000"
+                        ></textarea>
+                        <button type="submit" class="send-btn" id="send-btn" disabled>
+                            <i data-feather="send"></i>
+                        </button>
+                    </div>
+                    <div class="input-footer">
+                        <span id="char-count" class="char-count">0 / 1000</span>
+                        <span>Shift+Enter for newline · Enter to send</span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Graph View -->
+            <section id="view-graph" class="view">
+                <header class="graph-header">
+                    <div>
+                        <h1 class="view-title">Knowledge Graph</h1>
+                        <p class="view-subtitle">Explore code relationships interactively</p>
+                    </div>
+                    <div class="graph-controls">
+                        <button class="ctrl-btn" id="btn-full-graph">Full Graph</button>
+                        <button class="ctrl-btn" id="btn-reset-zoom">Reset Zoom</button>
+                        <select class="ctrl-select" id="node-type-filter">
+                            <option value="all">All types</option>
+                            <option value="function">Functions only</option>
+                            <option value="class">Classes only</option>
+                            <option value="module">Modules only</option>
+                        </select>
+                    </div>
+                </header>
+                <div class="graph-legend">
+                    <div class="legend-item"><div class="legend-dot" style="background:#7c6af7"></div> Function</div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div> Class</div>
+                    <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div> Module</div>
+                </div>
+                
+                <div class="graph-container">
+                    <div class="graph-empty" id="graph-empty">
+                        <i data-feather="share-2" style="width:48px;height:48px;opacity:0.2"></i>
+                        <p>Graph not loaded. Click "Full Graph" to render.</p>
+                    </div>
+                    <svg id="graph-svg"></svg>
+                    <div class="graph-tooltip" id="graph-tooltip"></div>
+                    
+                    <div class="node-detail" id="node-detail" style="display:none">
+                        <button class="node-detail-close" id="nd-close"><i data-feather="x"></i></button>
+                        <h3 id="nd-name">Node Name</h3>
+                        <div id="nd-meta"></div>
+                        <div id="nd-relations" style="margin-top:12px"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Index View -->
+            <section id="view-index" class="view">
+                <header class="index-header">
+                    <h1 class="view-title">Index Codebase</h1>
+                    <p class="view-subtitle">Point to a Python project directory to analyse and index it</p>
+                </header>
+
+                <div class="index-card">
+                    <label class="index-label">Project Directory Path</label>
+                    <div class="path-input-row">
+                        <input type="text" 
+                               id="index-path" 
+                               class="path-input" 
+                               placeholder="/path/to/my/python/project"
+                               value="." />
+                        <button id="index-btn" class="index-btn">
+                            <i data-feather="refresh-cw"></i> <span>Index</span>
+                        </button>
+                    </div>
+                    <div id="index-result" class="index-result" style="display:none"></div>
+                    
+                    <!-- Progress UI -->
+                    <div id="index-progress" style="display:none; margin-top:20px;">
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <span class="progress-label" id="progress-pct">0%</span>
+                        </div>
+                        <div class="sse-progress" id="sse-steps">
+                            <!-- Steps added dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="stats-grid" style="display:none">
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-value" id="stat-entities">--</div>
+                        <div class="stat-label">Code Entities</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⬡</div>
+                        <div class="stat-value" id="stat-nodes">--</div>
+                        <div class="stat-label">Graph Nodes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔗</div>
+                        <div class="stat-value" id="stat-edges">--</div>
+                        <div class="stat-label">Graph Edges</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🤖</div>
+                        <div class="stat-value" id="stat-llm" style="font-size:1.4rem">--</div>
+                        <div class="stat-label">LLM Provider</div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

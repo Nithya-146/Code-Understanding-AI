@@ -1,0 +1,23 @@
+# Core API framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# Knowledge graph
+networkx==3.3
+
+# Embeddings (local, no API key needed)
+sentence-transformers==3.0.1
+
+# Vector database (local persistent)
+chromadb
+
+# LLM backends
+openai==1.35.7          # optional – only if using OpenAI/Groq
+requests==2.32.3        # used by Ollama HTTP calls
+
+# Utilities
+python-dotenv==1.0.1
+rich==13.7.1
+pydantic==2.7.4
+aiofiles==23.2.1
